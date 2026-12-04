@@ -141,95 +141,71 @@ h1 {
 }
 
 .subtitle {
-  margin: 0 0 28px;
+  margin: 0 0 22px;
   color: var(--text-muted);
   font-size: 1.05rem;
   line-height: 1.5;
 }
 
-.input-group {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-input[type="text"] {
-  flex: 1 1 220px;
-  width: 100%;
-  min-width: 0;
-  padding: 14px 18px;
-  border-radius: 16px;
-  border: 2px solid rgba(139, 92, 246, 0.22);
-  background: rgba(255, 255, 255, 0.92);
-  color: var(--text-main);
-  font-size: 1rem;
-  font-family: inherit;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-input[type="text"]:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.16);
-}
-
-.btn {
-  border: none;
-  border-radius: 16px;
-  padding: 14px 22px;
-  font-size: 1rem;
-  font-weight: 700;
-  font-family: inherit;
+/* Interactive Gift Box */
+.gift-box-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 26px 20px;
+  border: 2px solid rgba(236, 72, 153, 0.22);
+  border-radius: 26px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(253, 242, 248, 0.9));
   cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+  font-family: inherit;
+  box-shadow: 0 14px 32px rgba(236, 72, 153, 0.16);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-.btn:active {
+.gift-box-btn:hover {
+  transform: translateY(-4px) scale(1.03);
+  border-color: var(--accent);
+  box-shadow: 0 18px 36px rgba(236, 72, 153, 0.25);
+}
+
+.gift-box-btn:active {
   transform: scale(0.97);
 }
 
-.btn-primary {
+.gift-box-btn:focus-visible {
+  outline: 3px solid var(--accent-2);
+  outline-offset: 3px;
+}
+
+.gift-box-svg {
+  display: block;
+  width: clamp(130px, 36vw, 164px);
+  height: auto;
+  animation: gift-wobble 2.2s ease-in-out infinite;
+}
+
+.gift-box-btn:hover .gift-lid {
+  transform: translateY(-5px) rotate(-3deg);
+  transform-origin: center;
+  transition: transform 0.2s ease;
+}
+
+.gift-cta {
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 999px;
   background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
   color: #fff;
-  box-shadow: 0 10px 24px rgba(236, 72, 153, 0.28);
+  font-size: 1rem;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(236, 72, 153, 0.28);
 }
 
-.btn-primary:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 14px 28px rgba(236, 72, 153, 0.36);
-}
-
-.btn-secondary {
-  background: rgba(139, 92, 246, 0.1);
-  color: var(--text-main);
-}
-
-.btn-secondary:hover {
-  background: rgba(139, 92, 246, 0.18);
-}
-
-.btn:focus-visible {
-  outline: 3px solid var(--accent-2);
-  outline-offset: 2px;
-}
-
-.error-msg {
-  min-height: 1.4em;
-  margin: 12px 0 0;
-  color: #be123c;
-  font-size: 0.92rem;
-  font-weight: 600;
-}
-
-.shake {
-  animation: shake 0.36s ease-in-out;
-}
-
-@keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-7px); }
-  50% { transform: translateX(7px); }
-  75% { transform: translateX(-4px); }
+@keyframes gift-wobble {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-4px) rotate(-2deg); }
+  75% { transform: translateY(-2px) rotate(2deg); }
 }
 
 /* Pop-out Surprise Card */
@@ -394,6 +370,34 @@ input[type="text"]:focus {
   word-break: break-word;
 }
 
+/* 21st Birthday Cake */
+.cake-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 2px auto 10px;
+}
+
+.cake-svg {
+  display: block;
+  width: clamp(114px, 32vw, 146px);
+  height: auto;
+  filter: drop-shadow(0 8px 16px rgba(236, 72, 153, 0.14));
+}
+
+.candle-flame {
+  transform-origin: center bottom;
+  animation: flame-flicker 0.65s ease-in-out infinite alternate;
+}
+
+.candle-flame.f2 {
+  animation-delay: -0.32s;
+}
+
+@keyframes flame-flicker {
+  0% { transform: scale(0.94) rotate(-3deg); opacity: 0.9; }
+  100% { transform: scale(1.08) rotate(3deg); opacity: 1; }
+}
+
 .surprise-kicker {
   margin: 0 0 6px;
   text-transform: uppercase;
@@ -404,7 +408,7 @@ input[type="text"]:focus {
 }
 
 .surprise-title {
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   font-size: clamp(1.75rem, 4.5vw, 2.3rem);
   font-weight: 800;
   line-height: 1.2;
@@ -419,17 +423,10 @@ input[type="text"]:focus {
 }
 
 .surprise-message {
-  margin: 0 0 28px;
+  margin: 0;
   color: var(--text-muted);
-  font-size: 1.06rem;
+  font-size: 1.05rem;
   line-height: 1.65;
-}
-
-.surprise-actions {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-  flex-wrap: wrap;
 }
 
 .sr-only {
@@ -450,27 +447,22 @@ input[type="text"]:focus {
   }
 
   .card {
-    padding: 26px 18px;
+    padding: 24px 18px;
     border-radius: 22px;
   }
 
   .subtitle {
     font-size: 0.98rem;
-    margin-bottom: 22px;
+    margin-bottom: 18px;
   }
 
-  .input-group {
-    flex-direction: column;
-  }
-
-  input[type="text"] {
-    flex: none;
-    width: 100%;
+  .gift-box-btn {
+    padding: 14px 20px 18px;
   }
 
   .choir-stage {
-    padding-top: 8px;
-    margin-bottom: 10px;
+    padding-top: 4px;
+    margin-bottom: 8px;
   }
 
   .note-float {
@@ -480,7 +472,11 @@ input[type="text"]:focus {
   .song-lyrics {
     font-size: 0.9rem;
     padding: 7px 14px;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
+  }
+
+  .cake-wrap {
+    margin: 0 auto 8px;
   }
 
   .surprise-title {
@@ -488,29 +484,20 @@ input[type="text"]:focus {
   }
 
   .surprise-message {
-    font-size: 0.97rem;
+    font-size: 0.96rem;
     line-height: 1.55;
-    margin-bottom: 20px;
-  }
-
-  .surprise-actions {
-    gap: 10px;
-  }
-
-  .btn {
-    width: 100%;
-    padding: 13px 18px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .orb,
+  .gift-box-svg,
+  .candle-flame,
   .cat-singer.singing,
   .cat-singer.singing .cat-mouth-open,
   .cat-tail,
   .cat-singer.singing .note-float,
-  .surprise-card.pop-in,
-  .shake {
+  .surprise-card.pop-in {
     animation: none;
   }
 }

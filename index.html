@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A Little Surprise For You</title>
+  <title>Happy 21st Birthday, Micah!</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -16,33 +16,44 @@
   </div>
 
   <main class="stage">
-    <!-- Name Prompt Card -->
-    <section id="prompt-card" class="card prompt-card" aria-labelledby="prompt-title">
-      <div class="badge" aria-hidden="true">✨ Just for you</div>
-      <h1 id="prompt-title">Hello there!</h1>
-      <p class="subtitle">Before I open your surprise, may I ask your name?</p>
+    <!-- Closed Gift Prompt Card -->
+    <section id="gift-card" class="card gift-card" aria-labelledby="gift-title">
+      <div class="badge" aria-hidden="true">✨ Special Delivery</div>
+      <h1 id="gift-title">A Gift for Micah</h1>
+      <p class="subtitle">Tap the gift box to open your birthday surprise inside!</p>
 
-      <form id="name-form" class="name-form" novalidate>
-        <label class="sr-only" for="name-input">Your name</label>
-        <div class="input-group">
-          <input
-            id="name-input"
-            name="name"
-            type="text"
-            placeholder="Enter your name..."
-            autocomplete="given-name"
-            maxlength="40"
-            required
-          />
-          <button type="submit" class="btn btn-primary">
-            Open Surprise
-          </button>
-        </div>
-        <p id="error-msg" class="error-msg" role="alert" aria-live="polite"></p>
-      </form>
+      <button
+        id="open-gift-btn"
+        type="button"
+        class="gift-box-btn"
+        aria-label="Open Micah's birthday gift"
+      >
+        <svg class="gift-box-svg" viewBox="0 0 180 170" width="164" height="155" aria-hidden="true">
+          <!-- Shadow -->
+          <ellipse cx="90" cy="154" rx="56" ry="10" fill="rgba(139, 92, 246, 0.16)" />
+          <!-- Box Base -->
+          <rect x="34" y="72" width="112" height="78" rx="14" fill="#f472b6" />
+          <rect x="34" y="72" width="112" height="14" fill="#db2777" opacity="0.22" />
+          <!-- Vertical Ribbon -->
+          <rect x="80" y="72" width="20" height="78" fill="#fde047" />
+          <!-- Lid -->
+          <g class="gift-lid">
+            <rect x="26" y="48" width="128" height="28" rx="10" fill="#ec4899" />
+            <rect x="78" y="48" width="24" height="28" fill="#facc15" />
+            <!-- Bow -->
+            <path d="M90,48 C70,22 44,30 56,48 Z" fill="#fde047" stroke="#eab308" stroke-width="2" />
+            <path d="M90,48 C110,22 136,30 124,48 Z" fill="#fde047" stroke="#eab308" stroke-width="2" />
+            <circle cx="90" cy="46" r="8" fill="#facc15" stroke="#eab308" stroke-width="2" />
+          </g>
+          <!-- Sparkles -->
+          <text x="16" y="42" font-size="18">✨</text>
+          <text x="144" y="40" font-size="16">🎀</text>
+        </svg>
+        <span class="gift-cta">Open Gift 🎁</span>
+      </button>
     </section>
 
-    <!-- Pop-out Surprise Card -->
+    <!-- Pop-out Surprise Inside the Gift -->
     <section
       id="surprise-card"
       class="card surprise-card hidden"
@@ -188,7 +199,7 @@
       </div>
 
       <p id="song-lyrics" class="song-lyrics" aria-live="polite">
-        🎵 Meow! Ready to sing for you!
+        🎵 Meow! Happy Birthday, Micah!
       </p>
 
       <audio
@@ -198,21 +209,74 @@
         loop
       ></audio>
 
-      <p class="surprise-kicker">🎂 Purr-fect Birthday Surprise!</p>
+      <!-- 21st Birthday Cake before the greeting text -->
+      <div class="cake-wrap" aria-label="Birthday cake with 21 years old candles">
+        <svg class="cake-svg" viewBox="0 0 180 140" width="146" height="114" role="img" aria-label="Birthday cake topped with 21 candles">
+          <!-- Plate -->
+          <ellipse cx="90" cy="128" rx="70" ry="10" fill="#e9d5ff" />
+          <!-- Bottom tier -->
+          <rect x="34" y="88" width="112" height="36" rx="12" fill="#f9a8d4" />
+          <path d="M34,96 Q48,107 62,96 Q76,107 90,96 Q104,107 118,96 Q132,107 146,96 L146,88 L34,88 Z" fill="#fff1f2" />
+          <!-- Top tier -->
+          <rect x="50" y="58" width="80" height="32" rx="10" fill="#c4b5fd" />
+          <path d="M50,66 Q63,76 76,66 Q90,76 104,66 Q117,76 130,66 L130,58 L50,58 Z" fill="#ffffff" />
+          <!-- Sprinkles -->
+          <circle cx="52" cy="112" r="2.6" fill="#fde047" />
+          <circle cx="76" cy="116" r="2.6" fill="#34d399" />
+          <circle cx="104" cy="112" r="2.6" fill="#60a5fa" />
+          <circle cx="128" cy="115" r="2.6" fill="#f43f5e" />
+          <circle cx="70" cy="80" r="2.2" fill="#ec4899" />
+          <circle cx="94" cy="82" r="2.2" fill="#f59e0b" />
+          <circle cx="114" cy="78" r="2.2" fill="#10b981" />
+
+          <!-- Candle Flames -->
+          <g class="candle-flame f1">
+            <path d="M77,10 C72,18 72,24 77,24 C82,24 82,18 77,10 Z" fill="#f97316" />
+            <path d="M77,14 C74.5,19 74.5,23 77,23 C79.5,23 79.5,19 77,14 Z" fill="#fde047" />
+          </g>
+          <g class="candle-flame f2">
+            <path d="M103,10 C98,18 98,24 103,24 C108,24 108,18 103,10 Z" fill="#f97316" />
+            <path d="M103,14 C100.5,19 100.5,23 103,23 C105.5,23 105.5,19 103,14 Z" fill="#fde047" />
+          </g>
+
+          <!-- Wicks -->
+          <line x1="77" y1="24" x2="77" y2="33" stroke="#475569" stroke-width="2" stroke-linecap="round" />
+          <line x1="103" y1="24" x2="103" y2="33" stroke="#475569" stroke-width="2" stroke-linecap="round" />
+
+          <!-- "21" Number Candles -->
+          <text
+            x="77"
+            y="57"
+            text-anchor="middle"
+            font-family="Segoe UI, system-ui, sans-serif"
+            font-size="31"
+            font-weight="900"
+            fill="#ec4899"
+            stroke="#ffffff"
+            stroke-width="2.5"
+            paint-order="stroke"
+          >2</text>
+          <text
+            x="103"
+            y="57"
+            text-anchor="middle"
+            font-family="Segoe UI, system-ui, sans-serif"
+            font-size="31"
+            font-weight="900"
+            fill="#8b5cf6"
+            stroke="#ffffff"
+            stroke-width="2.5"
+            paint-order="stroke"
+          >1</text>
+        </svg>
+      </div>
+
+      <p class="surprise-kicker">🎂 Happy 21st Years!</p>
       <h2 id="surprise-heading" class="surprise-title">
-        Happy Birthday, <span id="user-name-display" class="highlight-name"></span>!
+        Happy Birthday, <span class="highlight-name">Micah</span>!
       </h2>
 
       <p id="surprise-message" class="surprise-message"></p>
-
-      <div class="surprise-actions">
-        <button id="celebrate-again-btn" type="button" class="btn btn-primary">
-          Pop Confetti 🎉
-        </button>
-        <button id="reset-btn" type="button" class="btn btn-secondary">
-          Try Another Name
-        </button>
-      </div>
     </section>
   </main>
 

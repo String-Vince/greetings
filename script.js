@@ -1,26 +1,17 @@
-const promptCard = document.getElementById("prompt-card");
+const giftCard = document.getElementById("gift-card");
+const openGiftBtn = document.getElementById("open-gift-btn");
 const surpriseCard = document.getElementById("surprise-card");
-const nameForm = document.getElementById("name-form");
-const nameInput = document.getElementById("name-input");
-const errorMsg = document.getElementById("error-msg");
-const userNameDisplay = document.getElementById("user-name-display");
 const surpriseMessage = document.getElementById("surprise-message");
 const songLyrics = document.getElementById("song-lyrics");
 const catAudio = document.getElementById("cat-audio");
-const celebrateAgainBtn = document.getElementById("celebrate-again-btn");
-const resetBtn = document.getElementById("reset-btn");
 const catSingers = Array.from(document.querySelectorAll(".cat-singer"));
 const confettiCanvas = document.getElementById("confetti-canvas");
 const ctx = confettiCanvas.getContext("2d");
 
-const SURPRISE_NOTES = [
-  (name) =>
-    `Our kitty choir practiced all week just to wish you the sweetest birthday, ${name}! May your year ahead be filled with purrs, laughter, and cake.`,
-  (name) =>
-    `Three tiny party cats are serenading you right now, ${name}! Hope your birthday brings cozy moments, big smiles, and everything you wished for.`,
-  (name) =>
-    `Sending you a chorus of happy meows and birthday confetti, ${name}! May today be as wonderful and bright as you are.`
-];
+const CELEBRANT_NAME = "Micah";
+
+const BIRTHDAY_MESSAGE =
+  "Happy 21st Birthday, Micah! Our singing kitty choir practiced all week just for you. Wishing you a year overflowing with joy, laughter, unforgettable adventures, and all the sweetest moments!";
 
 const CONFETTI_COLORS = [
   "#ec4899",
@@ -37,25 +28,25 @@ const SONG_CUES = [
     start: 0.0,
     end: 3.05,
     cats: [0],
-    lyric: () => "🎵 Meow! Happy Birthday to you~"
+    lyric: "🎵 Meow! Happy Birthday to you~"
   },
   {
     start: 3.05,
     end: 6.1,
     cats: [1],
-    lyric: () => "🎶 Meow! Happy Birthday to you~"
+    lyric: "🎶 Meow! Happy Birthday to you~"
   },
   {
     start: 6.1,
     end: 9.6,
     cats: [2],
-    lyric: (name) => `🎵 Happy Birthday, dear ${name}~`
+    lyric: `🎵 Happy Birthday, dear ${CELEBRANT_NAME}~`
   },
   {
     start: 9.6,
     end: 13.6,
     cats: [0, 1, 2],
-    lyric: () => "🎶 Happy Birthday to you! 🎂"
+    lyric: "🎶 Happy Birthday to you! 🎂"
   }
 ];
 
@@ -63,7 +54,7 @@ let particles = [];
 let animationFrameId = null;
 let syncFrameId = null;
 let fallbackTimers = [];
-let currentName = "";
+let confettiIntervalId = null;
 
 function resizeCanvas() {
   const dpr = window.devicePixelRatio || 1;
@@ -75,9 +66,9 @@ function resizeCanvas() {
 window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
 
-function launchConfetti(count = 130) {
+function launchConfetti(count = 120) {
   const originX = window.innerWidth / 2;
-  const originY = window.innerHeight * 0.42;
+  const originY = window.innerHeight * 0.4;
 
   for (let i = 0; i < count; i++) {
     const angle = Math.random() * Math.PI * 2;
@@ -156,7 +147,7 @@ function syncCatsToTime(timeSec) {
   const cue = SONG_CUES.find((c) => timeSec >= c.start && timeSec < c.end);
   if (cue) {
     setSingingCats(cue.cats);
-    songLyrics.textContent = cue.lyric(currentName);
+    songLyrics.textContent = cue.lyric;
   } else {
     setSingingCats([]);
   }
@@ -182,27 +173,15 @@ function runVisualFallback() {
   SONG_CUES.forEach((cue) => {
     const id = setTimeout(() => {
       setSingingCats(cue.cats);
-      songLyrics.textContent = cue.lyric(currentName);
+      songLyrics.textContent = cue.lyric;
     }, cue.start * 1000);
     fallbackTimers.push(id);
   });
 
-  // Loop the visual fallback cleanly when audio is unavailable
   const loopId = setTimeout(() => {
     runVisualFallback();
   }, 13600);
   fallbackTimers.push(loopId);
-}
-
-function stopBirthdaySong() {
-  clearFallbackTimers();
-  if (syncFrameId) {
-    cancelAnimationFrame(syncFrameId);
-    syncFrameId = null;
-  }
-  catAudio.pause();
-  catAudio.currentTime = 0;
-  setSingingCats([]);
 }
 
 function playBirthdaySong() {
@@ -217,7 +196,6 @@ function playBirthdaySong() {
         startAudioSyncLoop();
       })
       .catch(() => {
-        // Fallback if audio playback is blocked or unavailable
         runVisualFallback();
       });
   } else {
@@ -246,69 +224,25 @@ catAudio.addEventListener("seeked", () => {
   }
 });
 
-catAudio.addEventListener("ended", () => {
-  if (syncFrameId) {
-    cancelAnimationFrame(syncFrameId);
-    syncFrameId = null;
-  }
-  setSingingCats([]);
-  songLyrics.textContent = `🐾 Purr-fect! Happy Birthday, ${currentName}!`;
-  launchConfetti(80);
-});
-
-function showValidationError(message) {
-  errorMsg.textContent = message;
-  promptCard.classList.remove("shake");
-  void promptCard.offsetWidth;
-  promptCard.classList.add("shake");
-  nameInput.focus();
+function startPeriodicConfetti() {
+  launchConfetti(140);
+  if (confettiIntervalId) clearInterval(confettiIntervalId);
+  confettiIntervalId = setInterval(() => {
+    launchConfetti(110);
+  }, 5000);
 }
 
-function revealSurprise(name) {
-  currentName = name;
-  const notePicker = SURPRISE_NOTES[Math.floor(Math.random() * SURPRISE_NOTES.length)];
-  userNameDisplay.textContent = name;
-  surpriseMessage.textContent = notePicker(name);
+function openGift() {
+  surpriseMessage.textContent = BIRTHDAY_MESSAGE;
 
-  promptCard.classList.add("hidden");
+  giftCard.classList.add("hidden");
   surpriseCard.classList.remove("hidden", "pop-in");
   void surpriseCard.offsetWidth;
   surpriseCard.classList.add("pop-in");
   surpriseCard.focus();
 
-  launchConfetti(140);
+  startPeriodicConfetti();
   playBirthdaySong();
 }
 
-nameForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const trimmedName = nameInput.value.trim();
-
-  if (!trimmedName) {
-    showValidationError("Please type your name first so the cats know who to sing to!");
-    return;
-  }
-
-  errorMsg.textContent = "";
-  revealSurprise(trimmedName);
-});
-
-nameInput.addEventListener("input", () => {
-  if (errorMsg.textContent) {
-    errorMsg.textContent = "";
-  }
-});
-
-celebrateAgainBtn.addEventListener("click", () => {
-  launchConfetti(110);
-});
-
-resetBtn.addEventListener("click", () => {
-  stopBirthdaySong();
-  surpriseCard.classList.add("hidden");
-  surpriseCard.classList.remove("pop-in");
-  promptCard.classList.remove("hidden");
-  nameInput.value = "";
-  errorMsg.textContent = "";
-  nameInput.focus();
-});
+openGiftBtn.addEventListener("click", openGift);
