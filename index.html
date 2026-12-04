@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little Surprise For You</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <main class="stage">
+    <!-- Name Prompt Card -->
+    <section id="prompt-card" class="card prompt-card" aria-labelledby="prompt-title">
+      <div class="badge" aria-hidden="true">✨ Just for you</div>
+      <h1 id="prompt-title">Hello there!</h1>
+      <p class="subtitle">Before I open your surprise, may I ask your name?</p>
+
+      <form id="name-form" class="name-form" novalidate>
+        <label class="sr-only" for="name-input">Your name</label>
+        <div class="input-group">
+          <input
+            id="name-input"
+            name="name"
+            type="text"
+            placeholder="Enter your name..."
+            autocomplete="given-name"
+            maxlength="40"
+            required
+          />
+          <button type="submit" class="btn btn-primary">
+            Open Surprise
+          </button>
+        </div>
+        <p id="error-msg" class="error-msg" role="alert" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- Pop-out Surprise Card -->
+    <section
+      id="surprise-card"
+      class="card surprise-card hidden"
+      aria-labelledby="surprise-heading"
+      tabindex="-1"
+    >
+      <div class="gift-burst" aria-hidden="true">
+        <span class="gift-icon">🎁</span>
+        <span class="sparkle s1">✨</span>
+        <span class="sparkle s2">🌸</span>
+        <span class="sparkle s3">💖</span>
+        <span class="sparkle s4">⭐</span>
+      </div>
+
+      <p class="surprise-kicker">Ta-da! Surprise!</p>
+      <h2 id="surprise-heading" class="surprise-title">
+        Happy Day, <span id="user-name-display" class="highlight-name"></span>!
+      </h2>
+
+      <p id="surprise-message" class="surprise-message"></p>
+
+      <div class="surprise-actions">
+        <button id="celebrate-again-btn" type="button" class="btn btn-primary">
+          Pop More Confetti 🎉
+        </button>
+        <button id="reset-btn" type="button" class="btn btn-secondary">
+          Try Another Name
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
