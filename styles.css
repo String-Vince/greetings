@@ -100,7 +100,7 @@ body {
   position: relative;
   z-index: 10;
   width: 100%;
-  max-width: 500px;
+  max-width: 560px;
 }
 
 .card {
@@ -251,50 +251,131 @@ input[type="text"]:focus {
   }
 }
 
-.gift-burst {
+/* Singing Cats Choir */
+.choir-stage {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto 12px;
+  padding-top: 12px;
+  min-height: 118px;
+}
+
+.cat-singer {
   position: relative;
-  display: inline-grid;
-  place-items: center;
-  width: 96px;
-  height: 96px;
-  margin-bottom: 12px;
+  display: inline-flex;
+  align-items: flex-end;
+  transform-origin: bottom center;
+  transition: transform 0.16s ease;
 }
 
-.gift-icon {
-  font-size: 3.6rem;
-  display: inline-block;
-  animation: bounce-gift 1.8s ease-in-out infinite;
+.cat-svg {
+  display: block;
+  filter: drop-shadow(0 8px 14px rgba(88, 28, 135, 0.12));
 }
 
-@keyframes bounce-gift {
-  0%, 100% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(-8px) scale(1.06); }
+.cat-eyes-sing,
+.cat-mouth-open {
+  opacity: 0;
 }
 
-.sparkle {
+.cat-singer.singing {
+  animation: cat-bob 0.42s ease-in-out infinite alternate;
+}
+
+.cat-singer.singing .cat-eyes-open,
+.cat-singer.singing .cat-mouth-closed {
+  opacity: 0;
+}
+
+.cat-singer.singing .cat-eyes-sing,
+.cat-singer.singing .cat-mouth-open {
+  opacity: 1;
+}
+
+.cat-singer.singing .cat-mouth-open {
+  transform-origin: 60px 66px;
+  animation: meow-mouth 0.28s ease-in-out infinite alternate;
+}
+
+.cat-tail {
+  transform-origin: 88px 96px;
+  animation: tail-sway 2.2s ease-in-out infinite alternate;
+}
+
+.cat-2 .cat-tail {
+  transform-origin: 32px 96px;
+  animation-delay: -0.7s;
+}
+
+.cat-3 .cat-tail {
+  animation-delay: -1.4s;
+}
+
+.note-float {
   position: absolute;
-  font-size: 1.35rem;
-  animation: sparkle-pop 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  top: 6px;
+  font-size: 1.15rem;
+  opacity: 0;
+  pointer-events: none;
 }
 
-.s1 { top: 2px; left: 4px; }
-.s2 { top: 0; right: 2px; animation-delay: 0.08s; }
-.s3 { bottom: 6px; left: 0; animation-delay: 0.14s; }
-.s4 { bottom: 4px; right: 4px; animation-delay: 0.2s; }
+.note-float.n1 {
+  left: 6px;
+}
 
-@keyframes sparkle-pop {
+.note-float.n2 {
+  right: 4px;
+}
+
+.cat-singer.singing .note-float.n1 {
+  animation: float-note 1.1s ease-out infinite;
+}
+
+.cat-singer.singing .note-float.n2 {
+  animation: float-note 1.1s ease-out 0.45s infinite;
+}
+
+@keyframes cat-bob {
+  0% { transform: translateY(0) rotate(-2deg) scale(1); }
+  100% { transform: translateY(-7px) rotate(2.5deg) scale(1.04); }
+}
+
+@keyframes meow-mouth {
+  0% { transform: scaleY(0.65); }
+  100% { transform: scaleY(1.15); }
+}
+
+@keyframes tail-sway {
+  0% { transform: rotate(-6deg); }
+  100% { transform: rotate(8deg); }
+}
+
+@keyframes float-note {
   0% {
     opacity: 0;
-    transform: scale(0) translate(0, 0);
+    transform: translateY(8px) scale(0.7);
   }
-  60% {
+  25% {
     opacity: 1;
-    transform: scale(1.25);
   }
   100% {
-    opacity: 1;
-    transform: scale(1);
+    opacity: 0;
+    transform: translateY(-28px) translateX(6px) scale(1.15);
   }
+}
+
+.song-lyrics {
+  display: inline-block;
+  margin: 0 auto 16px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.12), rgba(139, 92, 246, 0.14));
+  color: var(--accent-hover);
+  font-weight: 700;
+  font-size: 0.98rem;
+  min-height: 2.3em;
 }
 
 .surprise-kicker {
@@ -360,8 +441,10 @@ input[type="text"]:focus {
 
 @media (prefers-reduced-motion: reduce) {
   .orb,
-  .gift-icon,
-  .sparkle,
+  .cat-singer.singing,
+  .cat-singer.singing .cat-mouth-open,
+  .cat-tail,
+  .cat-singer.singing .note-float,
   .surprise-card.pop-in,
   .shake {
     animation: none;
