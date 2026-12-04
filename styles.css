@@ -22,6 +22,7 @@ html,
 body {
   margin: 0;
   min-height: 100%;
+  overflow-x: hidden;
 }
 
 body {
@@ -30,8 +31,8 @@ body {
   background: linear-gradient(135deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bottom) 100%);
   display: grid;
   place-items: center;
-  padding: 24px;
-  overflow-x: hidden;
+  min-height: 100dvh;
+  padding: 20px;
   position: relative;
 }
 
@@ -101,9 +102,11 @@ body {
   z-index: 10;
   width: 100%;
   max-width: 560px;
+  min-width: 0;
 }
 
 .card {
+  width: 100%;
   background: var(--card-bg);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
@@ -152,6 +155,8 @@ h1 {
 
 input[type="text"] {
   flex: 1 1 220px;
+  width: 100%;
+  min-width: 0;
   padding: 14px 18px;
   border-radius: 16px;
   border: 2px solid rgba(139, 92, 246, 0.22);
@@ -256,23 +261,32 @@ input[type="text"]:focus {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: 8px;
+  gap: clamp(2px, 1.5vw, 10px);
   margin: 0 auto 12px;
   padding-top: 12px;
-  min-height: 118px;
+  max-width: 100%;
 }
 
 .cat-singer {
   position: relative;
   display: inline-flex;
   align-items: flex-end;
+  justify-content: center;
+  flex: 0 1 auto;
+  min-width: 0;
   transform-origin: bottom center;
   transition: transform 0.16s ease;
 }
 
 .cat-svg {
   display: block;
+  width: clamp(64px, 21vw, 92px);
+  height: auto;
   filter: drop-shadow(0 8px 14px rgba(88, 28, 135, 0.12));
+}
+
+.cat-2 .cat-svg {
+  width: clamp(74px, 24vw, 104px);
 }
 
 .cat-eyes-sing,
@@ -368,14 +382,16 @@ input[type="text"]:focus {
 
 .song-lyrics {
   display: inline-block;
+  max-width: 100%;
   margin: 0 auto 16px;
-  padding: 8px 18px;
-  border-radius: 999px;
+  padding: 8px 16px;
+  border-radius: 20px;
   background: linear-gradient(135deg, rgba(236, 72, 153, 0.12), rgba(139, 92, 246, 0.14));
   color: var(--accent-hover);
   font-weight: 700;
-  font-size: 0.98rem;
-  min-height: 2.3em;
+  font-size: 0.96rem;
+  line-height: 1.4;
+  word-break: break-word;
 }
 
 .surprise-kicker {
@@ -429,13 +445,61 @@ input[type="text"]:focus {
 }
 
 @media (max-width: 480px) {
+  body {
+    padding: 14px;
+  }
+
   .card {
-    padding: 32px 22px;
+    padding: 26px 18px;
     border-radius: 22px;
+  }
+
+  .subtitle {
+    font-size: 0.98rem;
+    margin-bottom: 22px;
+  }
+
+  .input-group {
+    flex-direction: column;
+  }
+
+  input[type="text"] {
+    flex: none;
+    width: 100%;
+  }
+
+  .choir-stage {
+    padding-top: 8px;
+    margin-bottom: 10px;
+  }
+
+  .note-float {
+    font-size: 0.95rem;
+  }
+
+  .song-lyrics {
+    font-size: 0.9rem;
+    padding: 7px 14px;
+    margin-bottom: 12px;
+  }
+
+  .surprise-title {
+    margin-bottom: 10px;
+  }
+
+  .surprise-message {
+    font-size: 0.97rem;
+    line-height: 1.55;
+    margin-bottom: 20px;
+  }
+
+  .surprise-actions {
+    gap: 10px;
   }
 
   .btn {
     width: 100%;
+    padding: 13px 18px;
   }
 }
 
