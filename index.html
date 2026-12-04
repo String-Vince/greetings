@@ -191,6 +191,13 @@
         🎵 Meow! Ready to sing for you!
       </p>
 
+      <audio
+        id="cat-audio"
+        src="cat-birthday-song.wav"
+        preload="auto"
+        loop
+      ></audio>
+
       <p class="surprise-kicker">🎂 Purr-fect Birthday Surprise!</p>
       <h2 id="surprise-heading" class="surprise-title">
         Happy Birthday, <span id="user-name-display" class="highlight-name"></span>!
@@ -199,10 +206,7 @@
       <p id="surprise-message" class="surprise-message"></p>
 
       <div class="surprise-actions">
-        <button id="sing-again-btn" type="button" class="btn btn-primary">
-          Sing Birthday Song 🐱🎶
-        </button>
-        <button id="celebrate-again-btn" type="button" class="btn btn-secondary">
+        <button id="celebrate-again-btn" type="button" class="btn btn-primary">
           Pop Confetti 🎉
         </button>
         <button id="reset-btn" type="button" class="btn btn-secondary">

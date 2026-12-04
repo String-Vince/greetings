@@ -6,7 +6,7 @@ const errorMsg = document.getElementById("error-msg");
 const userNameDisplay = document.getElementById("user-name-display");
 const surpriseMessage = document.getElementById("surprise-message");
 const songLyrics = document.getElementById("song-lyrics");
-const singAgainBtn = document.getElementById("sing-again-btn");
+const catAudio = document.getElementById("cat-audio");
 const celebrateAgainBtn = document.getElementById("celebrate-again-btn");
 const resetBtn = document.getElementById("reset-btn");
 const catSingers = Array.from(document.querySelectorAll(".cat-singer"));
@@ -31,64 +31,38 @@ const CONFETTI_COLORS = [
   "#fb7185"
 ];
 
-// "Happy Birthday to You" in F major (frequencies in Hz)
-const BIRTHDAY_VERSES = [
+// Timestamps synced to cat-birthday-song.wav
+const SONG_CUES = [
   {
-    lyric: () => "🎵 Meow! Happy Birthday to you~",
+    start: 0.0,
+    end: 3.05,
     cats: [0],
-    notes: [
-      { freq: 261.63, dur: 0.28 },
-      { freq: 261.63, dur: 0.2 },
-      { freq: 293.66, dur: 0.45 },
-      { freq: 261.63, dur: 0.45 },
-      { freq: 349.23, dur: 0.45 },
-      { freq: 329.63, dur: 0.8 }
-    ]
+    lyric: () => "🎵 Meow! Happy Birthday to you~"
   },
   {
-    lyric: () => "🎶 Meow! Happy Birthday to you~",
+    start: 3.05,
+    end: 6.1,
     cats: [1],
-    notes: [
-      { freq: 261.63, dur: 0.28 },
-      { freq: 261.63, dur: 0.2 },
-      { freq: 293.66, dur: 0.45 },
-      { freq: 261.63, dur: 0.45 },
-      { freq: 392.0, dur: 0.45 },
-      { freq: 349.23, dur: 0.8 }
-    ]
+    lyric: () => "🎶 Meow! Happy Birthday to you~"
   },
   {
-    lyric: (name) => `🎵 Happy Birthday, dear ${name}~`,
+    start: 6.1,
+    end: 9.6,
     cats: [2],
-    notes: [
-      { freq: 261.63, dur: 0.28 },
-      { freq: 261.63, dur: 0.2 },
-      { freq: 523.25, dur: 0.45 },
-      { freq: 440.0, dur: 0.45 },
-      { freq: 349.23, dur: 0.45 },
-      { freq: 329.63, dur: 0.45 },
-      { freq: 293.66, dur: 0.72 }
-    ]
+    lyric: (name) => `🎵 Happy Birthday, dear ${name}~`
   },
   {
-    lyric: () => "🎶 Happy Birthday to you! 🎂",
+    start: 9.6,
+    end: 13.6,
     cats: [0, 1, 2],
-    notes: [
-      { freq: 466.16, dur: 0.28 },
-      { freq: 466.16, dur: 0.2 },
-      { freq: 440.0, dur: 0.45 },
-      { freq: 349.23, dur: 0.45 },
-      { freq: 392.0, dur: 0.45 },
-      { freq: 349.23, dur: 0.95 }
-    ]
+    lyric: () => "🎶 Happy Birthday to you! 🎂"
   }
 ];
 
 let particles = [];
 let animationFrameId = null;
-let sharedAudioCtx = null;
-let songTimers = [];
-let activeOscillators = [];
+let syncFrameId = null;
+let fallbackTimers = [];
 let currentName = "";
 
 function resizeCanvas() {
@@ -173,99 +147,114 @@ function setSingingCats(indices) {
   });
 }
 
-function stopBirthdaySong() {
-  songTimers.forEach((id) => clearTimeout(id));
-  songTimers = [];
+function clearFallbackTimers() {
+  fallbackTimers.forEach((id) => clearTimeout(id));
+  fallbackTimers = [];
+}
 
-  activeOscillators.forEach((osc) => {
-    try {
-      osc.stop();
-    } catch {
-      // Oscillator may have already finished.
+function syncCatsToTime(timeSec) {
+  const cue = SONG_CUES.find((c) => timeSec >= c.start && timeSec < c.end);
+  if (cue) {
+    setSingingCats(cue.cats);
+    songLyrics.textContent = cue.lyric(currentName);
+  } else {
+    setSingingCats([]);
+  }
+}
+
+function startAudioSyncLoop() {
+  if (syncFrameId) cancelAnimationFrame(syncFrameId);
+
+  const tick = () => {
+    if (!catAudio.paused && !catAudio.ended) {
+      syncCatsToTime(catAudio.currentTime);
+      syncFrameId = requestAnimationFrame(tick);
+    } else {
+      syncFrameId = null;
     }
+  };
+
+  syncFrameId = requestAnimationFrame(tick);
+}
+
+function runVisualFallback() {
+  clearFallbackTimers();
+  SONG_CUES.forEach((cue) => {
+    const id = setTimeout(() => {
+      setSingingCats(cue.cats);
+      songLyrics.textContent = cue.lyric(currentName);
+    }, cue.start * 1000);
+    fallbackTimers.push(id);
   });
-  activeOscillators = [];
+
+  // Loop the visual fallback cleanly when audio is unavailable
+  const loopId = setTimeout(() => {
+    runVisualFallback();
+  }, 13600);
+  fallbackTimers.push(loopId);
+}
+
+function stopBirthdaySong() {
+  clearFallbackTimers();
+  if (syncFrameId) {
+    cancelAnimationFrame(syncFrameId);
+    syncFrameId = null;
+  }
+  catAudio.pause();
+  catAudio.currentTime = 0;
   setSingingCats([]);
 }
 
-function scheduleMeowNote(audioCtx, freq, startTime, duration) {
-  const osc = audioCtx.createOscillator();
-  const filter = audioCtx.createBiquadFilter();
-  const gain = audioCtx.createGain();
+function playBirthdaySong() {
+  clearFallbackTimers();
+  catAudio.currentTime = 0;
+  syncCatsToTime(0);
 
-  osc.type = "triangle";
-  // Gentle upward "meow" scoop into the target pitch
-  osc.frequency.setValueAtTime(freq * 0.92, startTime);
-  osc.frequency.exponentialRampToValueAtTime(freq, startTime + Math.min(0.055, duration * 0.35));
-
-  filter.type = "lowpass";
-  filter.frequency.setValueAtTime(1400, startTime);
-  filter.frequency.exponentialRampToValueAtTime(900, startTime + duration);
-
-  gain.gain.setValueAtTime(0.001, startTime);
-  gain.gain.exponentialRampToValueAtTime(0.14, startTime + 0.03);
-  gain.gain.exponentialRampToValueAtTime(0.08, startTime + duration * 0.7);
-  gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
-
-  osc.connect(filter);
-  filter.connect(gain);
-  gain.connect(audioCtx.destination);
-
-  osc.start(startTime);
-  osc.stop(startTime + duration + 0.02);
-  activeOscillators.push(osc);
-}
-
-function playBirthdaySong(name) {
-  stopBirthdaySong();
-
-  const AudioCtx = window.AudioContext || window.webkitAudioContext;
-  let audioCtx = null;
-
-  if (AudioCtx) {
-    try {
-      if (!sharedAudioCtx) {
-        sharedAudioCtx = new AudioCtx();
-      }
-      if (sharedAudioCtx.state === "suspended") {
-        sharedAudioCtx.resume().catch(() => {});
-      }
-      audioCtx = sharedAudioCtx;
-    } catch {
-      audioCtx = null;
-    }
+  const playPromise = catAudio.play();
+  if (playPromise && typeof playPromise.then === "function") {
+    playPromise
+      .then(() => {
+        startAudioSyncLoop();
+      })
+      .catch(() => {
+        // Fallback if audio playback is blocked or unavailable
+        runVisualFallback();
+      });
+  } else {
+    startAudioSyncLoop();
   }
-
-  let offsetSec = 0.08;
-  const baseAudioTime = audioCtx ? audioCtx.currentTime : 0;
-  const noteGap = 0.06;
-  const versePause = 0.2;
-
-  BIRTHDAY_VERSES.forEach((verse) => {
-    const verseStartMs = offsetSec * 1000;
-    const verseTimer = setTimeout(() => {
-      songLyrics.textContent = verse.lyric(name);
-      setSingingCats(verse.cats);
-    }, verseStartMs);
-    songTimers.push(verseTimer);
-
-    verse.notes.forEach((note) => {
-      if (audioCtx) {
-        scheduleMeowNote(audioCtx, note.freq, baseAudioTime + offsetSec, note.dur);
-      }
-      offsetSec += note.dur + noteGap;
-    });
-
-    offsetSec += versePause;
-  });
-
-  const finaleTimer = setTimeout(() => {
-    setSingingCats([]);
-    songLyrics.textContent = `🐾 Purr-fect! Happy Birthday, ${name}!`;
-    launchConfetti(80);
-  }, offsetSec * 1000);
-  songTimers.push(finaleTimer);
 }
+
+catAudio.addEventListener("play", () => {
+  clearFallbackTimers();
+  startAudioSyncLoop();
+});
+
+catAudio.addEventListener("pause", () => {
+  if (syncFrameId) {
+    cancelAnimationFrame(syncFrameId);
+    syncFrameId = null;
+  }
+  if (!catAudio.ended) {
+    setSingingCats([]);
+  }
+});
+
+catAudio.addEventListener("seeked", () => {
+  if (!catAudio.paused) {
+    syncCatsToTime(catAudio.currentTime);
+  }
+});
+
+catAudio.addEventListener("ended", () => {
+  if (syncFrameId) {
+    cancelAnimationFrame(syncFrameId);
+    syncFrameId = null;
+  }
+  setSingingCats([]);
+  songLyrics.textContent = `🐾 Purr-fect! Happy Birthday, ${currentName}!`;
+  launchConfetti(80);
+});
 
 function showValidationError(message) {
   errorMsg.textContent = message;
@@ -288,7 +277,7 @@ function revealSurprise(name) {
   surpriseCard.focus();
 
   launchConfetti(140);
-  playBirthdaySong(name);
+  playBirthdaySong();
 }
 
 nameForm.addEventListener("submit", (event) => {
@@ -307,12 +296,6 @@ nameForm.addEventListener("submit", (event) => {
 nameInput.addEventListener("input", () => {
   if (errorMsg.textContent) {
     errorMsg.textContent = "";
-  }
-});
-
-singAgainBtn.addEventListener("click", () => {
-  if (currentName) {
-    playBirthdaySong(currentName);
   }
 });
 
