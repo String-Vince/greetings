@@ -42,7 +42,7 @@ body {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 20;
+  z-index: 40;
 }
 
 /* Soft floating background orbs */
@@ -429,6 +429,283 @@ h1 {
   line-height: 1.65;
 }
 
+/* Cat holding present at bottom of card */
+.present-cat-area {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(236, 72, 153, 0.24);
+  display: flex;
+  justify-content: center;
+}
+
+.present-cat-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px 12px;
+  border: 1.5px solid rgba(139, 92, 246, 0.22);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.present-cat-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  border-color: var(--accent);
+  box-shadow: 0 12px 24px rgba(139, 92, 246, 0.16);
+}
+
+.present-cat-btn:active {
+  transform: scale(0.97);
+}
+
+.present-cat-btn:focus-visible {
+  outline: 3px solid var(--accent-2);
+  outline-offset: 2px;
+}
+
+.present-cat-svg {
+  display: block;
+  width: clamp(118px, 32vw, 144px);
+  height: auto;
+}
+
+.present-cat-tail {
+  transform-origin: 126px 112px;
+  animation: tail-sway 2s ease-in-out infinite alternate;
+}
+
+.held-present {
+  transform-origin: 90px 102px;
+  animation: gift-wobble 2s ease-in-out infinite;
+}
+
+.present-cat-hint {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  color: #fff;
+  font-size: 0.86rem;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(236, 72, 153, 0.26);
+}
+
+/* Special Birthday Letter Modal */
+.letter-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+
+.letter-modal.hidden {
+  display: none;
+}
+
+.letter-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(45, 33, 56, 0.56);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.letter-sheet {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 470px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  padding: 28px 24px 24px;
+  border-radius: 26px;
+  background: linear-gradient(165deg, #fffdf9 0%, #fff7ed 55%, #fdf2f8 100%);
+  border: 2px dashed rgba(236, 72, 153, 0.34);
+  box-shadow: 0 28px 70px rgba(31, 18, 46, 0.35), inset 0 0 0 6px rgba(255, 255, 255, 0.78);
+  text-align: center;
+  outline: none;
+}
+
+.letter-sheet.letter-pop {
+  animation: pop-out 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.letter-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(236, 72, 153, 0.12);
+  color: var(--accent-hover);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.letter-close-btn:hover {
+  background: rgba(236, 72, 153, 0.22);
+  transform: scale(1.06);
+}
+
+.letter-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.wax-seal {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #f472b6, #be185d);
+  color: #fffbeb;
+  font-weight: 900;
+  font-size: 1rem;
+  box-shadow: 0 6px 14px rgba(190, 24, 93, 0.3), inset 0 2px 4px rgba(255, 255, 255, 0.35);
+}
+
+.letter-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--accent-hover);
+}
+
+/* Polaroid Keepsake Frame with Crown */
+.letter-photo-frame {
+  position: relative;
+  width: min(100%, 300px);
+  margin: 0 auto 18px;
+  padding: 10px 10px 12px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(88, 28, 135, 0.16);
+  transform: rotate(-1.2deg);
+}
+
+.tape {
+  position: absolute;
+  top: -8px;
+  width: 48px;
+  height: 16px;
+  background: rgba(253, 224, 71, 0.72);
+  border-radius: 3px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+.tape-left {
+  left: 18px;
+  transform: rotate(-14deg);
+}
+
+.tape-right {
+  right: 18px;
+  transform: rotate(12deg);
+}
+
+.letter-photo-wrap {
+  position: relative;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.letter-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Crown positioned over the girl next to the boy */
+.royal-crown {
+  position: absolute;
+  left: 65.5%;
+  top: 31.2%;
+  width: 16.5%;
+  height: auto;
+  transform: translate(-50%, -50%) rotate(-10deg);
+  filter: drop-shadow(0 4px 8px rgba(180, 83, 9, 0.45));
+  pointer-events: none;
+  animation: crown-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes crown-glow {
+  0% { transform: translate(-50%, -50%) rotate(-10deg) scale(1); }
+  100% { transform: translate(-50%, -53%) rotate(-8deg) scale(1.06); }
+}
+
+.photo-caption {
+  margin: 8px 0 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.letter-body {
+  position: relative;
+  padding: 16px 16px 14px;
+  margin-bottom: 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(251, 207, 232, 0.7);
+  text-align: left;
+}
+
+.letter-text {
+  margin: 0 0 12px;
+  color: var(--text-main);
+  font-size: 0.98rem;
+  line-height: 1.72;
+}
+
+.letter-signature {
+  margin: 0;
+  text-align: right;
+  font-family: "Segoe Script", "Brush Script MT", Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--accent-hover);
+}
+
+.letter-back-btn {
+  position: relative;
+  z-index: 1;
+  border: none;
+  border-radius: 999px;
+  padding: 11px 22px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(236, 72, 153, 0.28);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.letter-back-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(236, 72, 153, 0.36);
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -487,6 +764,30 @@ h1 {
     font-size: 0.96rem;
     line-height: 1.55;
   }
+
+  .present-cat-area {
+    margin-top: 14px;
+    padding-top: 12px;
+  }
+
+  .letter-modal {
+    padding: 12px;
+  }
+
+  .letter-sheet {
+    padding: 24px 16px 18px;
+    border-radius: 22px;
+  }
+
+  .letter-photo-frame {
+    width: min(100%, 240px);
+    margin-bottom: 14px;
+  }
+
+  .letter-text {
+    font-size: 0.93rem;
+    line-height: 1.65;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -496,8 +797,12 @@ h1 {
   .cat-singer.singing,
   .cat-singer.singing .cat-mouth-open,
   .cat-tail,
+  .present-cat-tail,
+  .held-present,
+  .royal-crown,
   .cat-singer.singing .note-float,
-  .surprise-card.pop-in {
+  .surprise-card.pop-in,
+  .letter-sheet.letter-pop {
     animation: none;
   }
 }

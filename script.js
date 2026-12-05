@@ -5,6 +5,12 @@ const surpriseMessage = document.getElementById("surprise-message");
 const songLyrics = document.getElementById("song-lyrics");
 const catAudio = document.getElementById("cat-audio");
 const catSingers = Array.from(document.querySelectorAll(".cat-singer"));
+const presentCatBtn = document.getElementById("present-cat-btn");
+const letterModal = document.getElementById("letter-modal");
+const letterBackdrop = document.getElementById("letter-backdrop");
+const letterSheet = letterModal.querySelector(".letter-sheet");
+const closeLetterBtn = document.getElementById("close-letter-btn");
+const letterDoneBtn = document.getElementById("letter-done-btn");
 const confettiCanvas = document.getElementById("confetti-canvas");
 const ctx = confettiCanvas.getContext("2d");
 
@@ -245,4 +251,29 @@ function openGift() {
   playBirthdaySong();
 }
 
+function openLetter() {
+  letterModal.classList.remove("hidden");
+  letterSheet.classList.remove("letter-pop");
+  void letterSheet.offsetWidth;
+  letterSheet.classList.add("letter-pop");
+  letterSheet.focus();
+  launchConfetti(90);
+}
+
+function closeLetter() {
+  letterModal.classList.add("hidden");
+  letterSheet.classList.remove("letter-pop");
+  presentCatBtn.focus();
+}
+
 openGiftBtn.addEventListener("click", openGift);
+presentCatBtn.addEventListener("click", openLetter);
+closeLetterBtn.addEventListener("click", closeLetter);
+letterDoneBtn.addEventListener("click", closeLetter);
+letterBackdrop.addEventListener("click", closeLetter);
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !letterModal.classList.contains("hidden")) {
+    closeLetter();
+  }
+});

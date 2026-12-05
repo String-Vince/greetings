@@ -277,8 +277,142 @@
       </h2>
 
       <p id="surprise-message" class="surprise-message"></p>
+
+      <!-- Cat holding a present at the bottom of the card -->
+      <div class="present-cat-area">
+        <button
+          id="present-cat-btn"
+          type="button"
+          class="present-cat-btn"
+          aria-label="Tap the present held by the cat to read your birthday letter"
+        >
+          <svg class="present-cat-svg" viewBox="0 0 180 140" width="144" height="112" aria-hidden="true">
+            <!-- Soft shadow -->
+            <ellipse cx="90" cy="128" rx="54" ry="8" fill="rgba(139, 92, 246, 0.14)" />
+            <!-- Tail -->
+            <path class="present-cat-tail" d="M126,112 Q154,98 148,74" fill="none" stroke="#f472b6" stroke-width="8" stroke-linecap="round" />
+            <!-- Kitty Body -->
+            <ellipse cx="90" cy="96" rx="34" ry="28" fill="#fdf2f8" stroke="#fbcfe8" stroke-width="2" />
+            <!-- Ears -->
+            <polygon points="62,48 56,22 78,36" fill="#fdf2f8" stroke="#fbcfe8" stroke-width="2" />
+            <polygon points="118,48 124,22 102,36" fill="#fdf2f8" stroke="#fbcfe8" stroke-width="2" />
+            <polygon points="64,44 60,28 74,37" fill="#f9a8d4" />
+            <polygon points="116,44 120,28 106,37" fill="#f9a8d4" />
+            <!-- Head -->
+            <ellipse cx="90" cy="56" rx="30" ry="24" fill="#ffffff" stroke="#fbcfe8" stroke-width="2" />
+            <!-- Cheeks -->
+            <ellipse cx="70" cy="61" rx="4.5" ry="2.8" fill="#f472b6" opacity="0.55" />
+            <ellipse cx="110" cy="61" rx="4.5" ry="2.8" fill="#f472b6" opacity="0.55" />
+            <!-- Happy Eyes -->
+            <circle cx="77" cy="52" r="3.6" fill="#2d2138" />
+            <circle cx="103" cy="52" r="3.6" fill="#2d2138" />
+            <circle cx="78.3" cy="50.7" r="1.2" fill="#ffffff" />
+            <circle cx="104.3" cy="50.7" r="1.2" fill="#ffffff" />
+            <!-- Nose & Smile -->
+            <polygon points="90,57 86.5,60.5 93.5,60.5" fill="#ec4899" />
+            <path d="M84,63 Q87,66.5 90,62.5 Q93,66.5 96,63" fill="none" stroke="#2d2138" stroke-width="2" stroke-linecap="round" />
+            <!-- Whiskers -->
+            <path d="M54,56 L67,58 M53,62 L67,61 M126,56 L113,58 M127,62 L113,61" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round" />
+            <!-- Present held in front -->
+            <g class="held-present">
+              <rect x="64" y="84" width="52" height="40" rx="8" fill="#8b5cf6" />
+              <rect x="60" y="76" width="60" height="12" rx="5" fill="#a855f7" />
+              <rect x="85" y="76" width="10" height="48" fill="#fde047" />
+              <rect x="64" y="99" width="52" height="8" fill="#fde047" />
+              <!-- Bow on held present -->
+              <path d="M90,76 C79,64 67,69 74,76 Z" fill="#fde047" />
+              <path d="M90,76 C101,64 113,69 106,76 Z" fill="#fde047" />
+              <circle cx="90" cy="75" r="4" fill="#facc15" />
+            </g>
+            <!-- Kitty Paws gripping the present -->
+            <ellipse cx="64" cy="96" rx="8" ry="6" fill="#ffffff" stroke="#fbcfe8" stroke-width="1.8" />
+            <ellipse cx="116" cy="96" rx="8" ry="6" fill="#ffffff" stroke="#fbcfe8" stroke-width="1.8" />
+            <!-- Sparkles -->
+            <text x="34" y="74" font-size="14">✨</text>
+            <text x="134" y="72" font-size="14">💌</text>
+          </svg>
+          <span class="present-cat-hint">Tap my present! 💌</span>
+        </button>
+      </div>
     </section>
   </main>
+
+  <!-- Special Birthday Letter Modal -->
+  <div
+    id="letter-modal"
+    class="letter-modal hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="letter-heading"
+  >
+    <div id="letter-backdrop" class="letter-backdrop"></div>
+    <article class="letter-sheet" tabindex="-1">
+      <button
+        id="close-letter-btn"
+        type="button"
+        class="letter-close-btn"
+        aria-label="Close birthday letter"
+      >&times;</button>
+
+      <div class="letter-header">
+        <span class="wax-seal" aria-hidden="true">21</span>
+        <p id="letter-heading" class="letter-title">A Special Letter For Micah</p>
+      </div>
+
+      <div class="letter-photo-frame">
+        <span class="tape tape-left" aria-hidden="true"></span>
+        <span class="tape tape-right" aria-hidden="true"></span>
+        <div class="letter-photo-wrap">
+          <img
+            src="micah-photo.jpg"
+            alt="Micah and friends smiling together"
+            class="letter-photo"
+          />
+          <svg
+            class="royal-crown"
+            viewBox="0 0 120 76"
+            aria-label="Birthday crown"
+          >
+            <defs>
+              <linearGradient id="crown-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fef08a" />
+                <stop offset="50%" stop-color="#facc15" />
+                <stop offset="100%" stop-color="#d97706" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M12,60 L6,22 L34,42 L60,12 L86,42 L114,22 L108,60 Z"
+              fill="url(#crown-gold)"
+              stroke="#b45309"
+              stroke-width="3"
+              stroke-linejoin="round"
+            />
+            <rect x="10" y="58" width="100" height="12" rx="5" fill="#eab308" stroke="#b45309" stroke-width="2.5" />
+            <!-- Pearls on peaks -->
+            <circle cx="6" cy="20" r="5" fill="#fffbeb" stroke="#b45309" stroke-width="2" />
+            <circle cx="60" cy="10" r="6" fill="#fffbeb" stroke="#b45309" stroke-width="2" />
+            <circle cx="114" cy="20" r="5" fill="#fffbeb" stroke="#b45309" stroke-width="2" />
+            <!-- Gems -->
+            <circle cx="60" cy="46" r="5.5" fill="#ec4899" stroke="#fff" stroke-width="1.5" />
+            <circle cx="34" cy="50" r="4" fill="#8b5cf6" stroke="#fff" stroke-width="1.2" />
+            <circle cx="86" cy="50" r="4" fill="#8b5cf6" stroke="#fff" stroke-width="1.2" />
+          </svg>
+        </div>
+        <p class="photo-caption">The Birthday Queen 👑✨</p>
+      </div>
+
+      <div class="letter-body">
+        <p class="letter-text">
+          Happy Birthday, Micah, tanda mo na at ka-edad mo na si Fhukerat AHAHAHHAHA. wala akong mahanap na picture nating dalawa lang kaya pwede na 'yan. Thank you palagi sa pagpapatambay sa dorm kapag biglang nagcancel ng class ang isang professor, and sana tuwing dadating a jan ay may meryenda. Basta more birthday's to come and whatever dude
+        </p>
+        <p class="letter-signature">— Vince 🐾</p>
+      </div>
+
+      <button id="letter-done-btn" type="button" class="letter-back-btn">
+        Back to Celebration 🎉
+      </button>
+    </article>
+  </div>
 
   <script src="script.js"></script>
 </body>
